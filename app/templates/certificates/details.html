@@ -13,8 +13,9 @@
     </h1>
 
     <p>
-        Certificate metadata below is read from the actual
-        generated X.509 certificate.
+        Inspect the identity, issuer, validity period,
+        cryptographic properties and current lifecycle status
+        of this certificate.
     </p>
 
 </div>
@@ -41,9 +42,19 @@
         </div>
 
 
+        {% if details.status == "REVOKED" %}
+
+        <span class="status-badge status-revoked">
+            REVOKED
+        </span>
+
+        {% else %}
+
         <span class="status-badge status-active">
             {{ details.status }}
         </span>
+
+        {% endif %}
 
     </div>
 
@@ -52,72 +63,96 @@
 
         <div>
             <span>Common Name</span>
+
             <strong>
                 {{ details.common_name }}
             </strong>
         </div>
 
+
         <div>
             <span>Certificate Type</span>
+
             <strong>
                 {{ details.certificate_type }}
             </strong>
         </div>
 
+
         <div>
             <span>RSA Key Size</span>
+
             <strong>
                 {{ details.rsa_key_size }} bits
             </strong>
         </div>
 
+
         <div>
             <span>Signature Algorithm</span>
+
             <strong>
                 {{ details.signature_algorithm }}
                 with RSA
             </strong>
         </div>
 
+
         <div>
             <span>Valid From</span>
+
             <strong>
                 {{ details.valid_from }}
             </strong>
         </div>
 
+
         <div>
             <span>Valid Until</span>
+
             <strong>
                 {{ details.valid_until }}
             </strong>
         </div>
 
+
         <div class="detail-wide">
+
             <span>Serial Number</span>
+
             <strong class="break-value">
                 {{ details.serial_number }}
             </strong>
+
         </div>
 
+
         <div class="detail-wide">
+
             <span>Subject</span>
+
             <strong class="break-value">
                 {{ details.subject }}
             </strong>
+
         </div>
 
+
         <div class="detail-wide">
+
             <span>Issuer</span>
+
             <strong class="break-value">
                 {{ details.issuer }}
             </strong>
+
         </div>
 
 
         {% if details.dns_names %}
 
         <div class="detail-wide">
+
             <span>
                 Subject Alternative Name
             </span>
@@ -125,6 +160,7 @@
             <strong class="break-value">
                 {{ details.dns_names | join(", ") }}
             </strong>
+
         </div>
 
         {% endif %}
@@ -149,20 +185,100 @@
 </div>
 
 
-<div class="alert alert-info">
+<div class="certificate-action-panel">
 
-    This certificate has been issued and signed by the
-    Intermediate CA. Its complete trust-chain verification
-    will be performed by the verification engine in Step 6.
+    <div>
+
+        <span class="section-label">
+            CERTIFICATE ACTIONS
+        </span>
+
+        <h4 class="mt-2 mb-1">
+            What would you like to do next?
+        </h4>
+
+        <p class="text-secondary mb-0">
+            Verify the trust chain or manage the certificate
+            lifecycle.
+        </p>
+
+    </div>
+
+
+    <div class="certificate-actions">
+
+        <a
+            href="{{ url_for('main.verify_certificate') }}"
+            class="btn btn-primary"
+        >
+            Verify Certificate
+        </a>
+
+
+        {% if details.status != "REVOKED" %}
+
+        <a
+            href="{{ url_for('main.revoke_certificate') }}"
+            class="btn btn-outline-danger"
+        >
+            Revoke Certificate
+        </a>
+
+        {% else %}
+
+        <a
+            href="{{ url_for('main.verify_certificate') }}"
+            class="btn btn-outline-danger"
+        >
+            Verify Revocation
+        </a>
+
+        {% endif %}
+
+
+        <a
+            href="{{ url_for('main.issue_certificate') }}"
+            class="btn btn-outline-dark"
+        >
+            Back to Certificates
+        </a>
+
+    </div>
 
 </div>
 
 
-<a
-    href="{{ url_for('main.issue_certificate') }}"
-    class="btn btn-outline-dark"
->
-    Back to Certificates
-</a>
+{% if details.status == "REVOKED" %}
+
+<div class="alert alert-danger mt-4">
+
+    <strong>
+        Certificate Revoked
+    </strong>
+
+    <div class="mt-1">
+        This certificate has been revoked. Run verification to
+        confirm that its serial number is present in the signed CRL.
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-light border mt-4">
+
+    <strong>
+        Certificate issued successfully.
+    </strong>
+
+    <div class="mt-1">
+        The certificate was signed by the Intermediate CA.
+        Run trust-chain verification to validate its signatures,
+        trusted Root and revocation status.
+    </div>
+
+</div>
+
+{% endif %}
 
 {% endblock %}

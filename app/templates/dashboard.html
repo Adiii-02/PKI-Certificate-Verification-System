@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<section class="dashboard-hero mb-5">
+<section class="dashboard-hero mb-4">
 
     <div>
 
@@ -15,12 +15,13 @@
         </h1>
 
         <p class="lead text-secondary dashboard-intro">
-            A working PKI environment for issuing X.509 certificates,
-            validating trust chains, publishing signed CRLs and
-            demonstrating certificate-security failures.
+            Issue X.509 certificates, verify complete trust chains,
+            revoke certificates through signed CRLs and investigate
+            certificate-security failures.
         </p>
 
     </div>
+
 
     <div class="system-state">
 
@@ -30,6 +31,7 @@
 
         <div>
             <strong>PKI Operational</strong>
+
             <small>
                 Root and Intermediate CA available
             </small>
@@ -41,6 +43,7 @@
 
         <div>
             <strong>PKI Setup Required</strong>
+
             <small>
                 Certificate hierarchy is incomplete
             </small>
@@ -53,13 +56,152 @@
 </section>
 
 
+<!-- =====================================================
+     QUICK ACTIONS
+     ===================================================== -->
+
+<section class="quick-actions-section mb-5">
+
+    <div class="mb-3">
+
+        <span class="section-label">
+            QUICK ACTIONS
+        </span>
+
+        <h3 class="mt-2 mb-1">
+            Certificate Operations
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Access the main PKI operations directly from the dashboard.
+        </p>
+
+    </div>
+
+
+    <div class="quick-actions-grid">
+
+        <a
+            href="{{ url_for('main.issue_certificate') }}"
+            class="quick-action-card"
+        >
+
+            <div class="quick-action-number">
+                01
+            </div>
+
+            <div>
+                <strong>
+                    Issue Certificate
+                </strong>
+
+                <span>
+                    Create a server or user X.509 certificate.
+                </span>
+            </div>
+
+            <div class="quick-action-arrow">
+                →
+            </div>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('main.verify_certificate') }}"
+            class="quick-action-card"
+        >
+
+            <div class="quick-action-number">
+                02
+            </div>
+
+            <div>
+                <strong>
+                    Verify Certificate
+                </strong>
+
+                <span>
+                    Validate signatures, trust chain and CRL status.
+                </span>
+            </div>
+
+            <div class="quick-action-arrow">
+                →
+            </div>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('main.revoke_certificate') }}"
+            class="quick-action-card quick-action-danger"
+        >
+
+            <div class="quick-action-number">
+                03
+            </div>
+
+            <div>
+                <strong>
+                    Revoke Certificate
+                </strong>
+
+                <span>
+                    Revoke an issued certificate and update the CRL.
+                </span>
+            </div>
+
+            <div class="quick-action-arrow">
+                →
+            </div>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('main.security_lab') }}"
+            class="quick-action-card"
+        >
+
+            <div class="quick-action-number">
+                04
+            </div>
+
+            <div>
+                <strong>
+                    Security Test Lab
+                </strong>
+
+                <span>
+                    Test expired, tampered and untrusted certificates.
+                </span>
+            </div>
+
+            <div class="quick-action-arrow">
+                →
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LIVE STATISTICS
+     ===================================================== -->
+
 <div class="row g-3 mb-5">
 
     <div class="col-6 col-lg">
 
         <div class="metric-card">
 
-            <span>Certificate Authorities</span>
+            <span>
+                Certificate Authorities
+            </span>
 
             <strong>
                 {{ data.ca_count }}
@@ -78,7 +220,9 @@
 
         <div class="metric-card">
 
-            <span>Issued Certificates</span>
+            <span>
+                Issued Certificates
+            </span>
 
             <strong>
                 {{ data.certificate_count }}
@@ -97,7 +241,9 @@
 
         <div class="metric-card">
 
-            <span>Active</span>
+            <span>
+                Active
+            </span>
 
             <strong class="text-success">
                 {{ data.active_count }}
@@ -116,7 +262,9 @@
 
         <div class="metric-card">
 
-            <span>Revoked</span>
+            <span>
+                Revoked
+            </span>
 
             <strong class="text-danger">
                 {{ data.revoked_count }}
@@ -135,7 +283,9 @@
 
         <div class="metric-card">
 
-            <span>Verifications</span>
+            <span>
+                Verifications
+            </span>
 
             <strong>
                 {{ data.verification_count }}
@@ -152,11 +302,161 @@
 </div>
 
 
+<!-- =====================================================
+     CERTIFICATE LIFECYCLE
+     ===================================================== -->
+
 <section class="pki-section mb-5">
 
-    <div class="d-flex flex-column flex-md-row
-                justify-content-between
-                align-items-md-end gap-3 mb-4">
+    <span class="section-label">
+        CERTIFICATE LIFECYCLE
+    </span>
+
+    <h2 class="mt-2 mb-1">
+        From Issuance to Revocation
+    </h2>
+
+    <p class="text-secondary mb-4">
+        The application demonstrates the complete lifecycle of an
+        X.509 certificate.
+    </p>
+
+
+    <div class="lifecycle-flow">
+
+        <a
+            href="{{ url_for('main.issue_certificate') }}"
+            class="lifecycle-step"
+        >
+
+            <span>01</span>
+
+            <strong>
+                Issue
+            </strong>
+
+            <small>
+                Intermediate CA signs certificate
+            </small>
+
+        </a>
+
+
+        <div class="lifecycle-arrow">
+            →
+        </div>
+
+
+        <a
+            href="{{ url_for('main.verify_certificate') }}"
+            class="lifecycle-step"
+        >
+
+            <span>02</span>
+
+            <strong>
+                Verify
+            </strong>
+
+            <small>
+                Validate chain and trust
+            </small>
+
+        </a>
+
+
+        <div class="lifecycle-arrow">
+            →
+        </div>
+
+
+        <a
+            href="{{ url_for('main.revoke_certificate') }}"
+            class="lifecycle-step lifecycle-revoke"
+        >
+
+            <span>03</span>
+
+            <strong>
+                Revoke
+            </strong>
+
+            <small>
+                Publish serial number in CRL
+            </small>
+
+        </a>
+
+
+        <div class="lifecycle-arrow">
+            →
+        </div>
+
+
+        <a
+            href="{{ url_for('main.verify_certificate') }}"
+            class="lifecycle-step"
+        >
+
+            <span>04</span>
+
+            <strong>
+                Verify Again
+            </strong>
+
+            <small>
+                CRL changes final decision
+            </small>
+
+        </a>
+
+    </div>
+
+
+    <div class="lifecycle-example">
+
+        <div>
+            <span class="mini-status trusted">
+                TRUSTED
+            </span>
+
+            <small>
+                Valid chain + trusted Root + not revoked
+            </small>
+        </div>
+
+
+        <span class="lifecycle-example-arrow">
+            →
+        </span>
+
+
+        <div>
+            <span class="mini-status revoked">
+                REVOKED
+            </span>
+
+            <small>
+                Signature remains valid but CRL rejects certificate
+            </small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PKI HIERARCHY
+     ===================================================== -->
+
+<section class="pki-section mb-5">
+
+    <div
+        class="d-flex flex-column flex-md-row
+               justify-content-between
+               align-items-md-end gap-3 mb-4"
+    >
 
         <div>
 
@@ -169,17 +469,18 @@
             </h2>
 
             <p class="text-secondary mb-0">
-                Trust begins at the Root CA and flows through
-                the Intermediate CA to end-entity certificates.
+                Trust begins at the Root CA and flows through the
+                Intermediate CA to end-entity certificates.
             </p>
 
         </div>
+
 
         <a
             href="{{ url_for('main.certificate_authorities') }}"
             class="btn btn-sm btn-outline-dark"
         >
-            Inspect CAs
+            Inspect Certificate Authorities
         </a>
 
     </div>
@@ -197,7 +498,9 @@
                 Root CA
             </strong>
 
+
             {% if root %}
+
             <small>
                 {{ root.common_name }}
             </small>
@@ -205,8 +508,13 @@
             <span class="mini-status trusted">
                 TRUSTED
             </span>
+
             {% else %}
-            <small>Not created</small>
+
+            <small>
+                Not created
+            </small>
+
             {% endif %}
 
         </div>
@@ -215,7 +523,10 @@
         <div class="trust-connector">
 
             <span>↓</span>
-            <small>RSA / SHA-256 SIGNATURE</small>
+
+            <small>
+                RSA / SHA-256 SIGNATURE
+            </small>
 
         </div>
 
@@ -230,7 +541,9 @@
                 Intermediate CA
             </strong>
 
+
             {% if intermediate %}
+
             <small>
                 {{ intermediate.common_name }}
             </small>
@@ -238,8 +551,13 @@
             <span class="mini-status active">
                 ACTIVE
             </span>
+
             {% else %}
-            <small>Not created</small>
+
+            <small>
+                Not created
+            </small>
+
             {% endif %}
 
         </div>
@@ -248,7 +566,10 @@
         <div class="trust-connector">
 
             <span>↓</span>
-            <small>ISSUES & SIGNS</small>
+
+            <small>
+                ISSUES & SIGNS
+            </small>
 
         </div>
 
@@ -260,7 +581,7 @@
             </span>
 
             <strong>
-                Certificates
+                Server / User Certificates
             </strong>
 
             <small>
@@ -275,13 +596,20 @@
 </section>
 
 
+<!-- =====================================================
+     ACTIVITY
+     ===================================================== -->
+
 <div class="row g-4 mb-5">
 
     <div class="col-lg-6">
 
         <div class="pki-card h-100">
 
-            <div class="d-flex justify-content-between mb-4">
+            <div
+                class="d-flex justify-content-between
+                       align-items-start mb-4"
+            >
 
                 <div>
 
@@ -295,11 +623,12 @@
 
                 </div>
 
+
                 <a
                     href="{{ url_for('main.issue_certificate') }}"
-                    class="small"
+                    class="btn btn-sm btn-outline-dark"
                 >
-                    View all
+                    View All
                 </a>
 
             </div>
@@ -345,7 +674,7 @@
             {% else %}
 
             <p class="text-secondary">
-                No certificates have been issued.
+                No certificates have been issued yet.
             </p>
 
             {% endif %}
@@ -359,7 +688,10 @@
 
         <div class="pki-card h-100">
 
-            <div class="d-flex justify-content-between mb-4">
+            <div
+                class="d-flex justify-content-between
+                       align-items-start mb-4"
+            >
 
                 <div>
 
@@ -373,9 +705,10 @@
 
                 </div>
 
+
                 <a
                     href="{{ url_for('main.verify_certificate') }}"
-                    class="small"
+                    class="btn btn-sm btn-outline-dark"
                 >
                     Verify
                 </a>
@@ -408,11 +741,13 @@
                         TRUSTED
                     </span>
 
+
                     {% elif item.final_result == "REVOKED" %}
 
                     <span class="mini-status revoked">
                         REVOKED
                     </span>
+
 
                     {% else %}
 
@@ -429,7 +764,7 @@
             {% else %}
 
             <p class="text-secondary">
-                No verification decisions recorded.
+                No verification decisions recorded yet.
             </p>
 
             {% endif %}
@@ -441,33 +776,38 @@
 </div>
 
 
+<!-- =====================================================
+     VERIFICATION PIPELINE
+     ===================================================== -->
+
 <section class="pki-section">
 
     <span class="section-label">
-        VERIFICATION PIPELINE
+        TRUST ENGINE
     </span>
 
     <h2 class="mt-2">
-        How trust is decided
+        How Trust Is Decided
     </h2>
 
     <p class="text-secondary mb-4">
         A valid signature alone does not make a certificate trusted.
-        Every stage contributes to the final decision.
+        The complete chain, trusted Root and revocation status are
+        evaluated before the final decision.
     </p>
 
 
     <div class="pipeline-grid">
 
         {% set stages = [
-            ("01", "Parse", "Valid X.509 structure"),
+            ("01", "Parse", "Validate X.509 structure"),
             ("02", "Validity", "Check certificate dates"),
             ("03", "Signature", "Verify issuer signature"),
             ("04", "Issuer", "Build certificate chain"),
             ("05", "CA Permission", "Check CA constraints"),
             ("06", "Root Trust", "Locate trusted anchor"),
-            ("07", "CRL", "Verify revocation list"),
-            ("08", "Decision", "TRUSTED or rejected")
+            ("07", "CRL", "Check revocation status"),
+            ("08", "Decision", "Determine final trust")
         ] %}
 
 
